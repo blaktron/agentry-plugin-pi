@@ -23,5 +23,5 @@ Then run `/agentry-setup`.
   It shows what Agentry asks you to agree to and every argument of the call.
   In print or JSON mode, where pi cannot ask, those calls are refused.
 
-Signing in stays in your terminal (`agentry login`). Documentation: https://docs.secureagentry.net/agentry/mcp/.
+Signing in stays in your terminal (`agentry login`). Documentation: https://docs.secureagentry.net/agentry/plugins/.
 Privacy: https://secureagentry.net/privacy.
