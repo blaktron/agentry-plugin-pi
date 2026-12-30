@@ -2,9 +2,10 @@
 // client, exposed directly so its tools sit beside pi's own, and holds every
 // call that confirms a preview or changes the setup for the person's
 // approval. pi's MCP client does not support elicitation, so without this a
-// confirmation would go ahead on the model's word alone.
+// confirmation would go ahead on the model's word alone. The prompt carries
+// the question of the preview being confirmed, kept from that tool's result.
 import { fileURLToPath } from "node:url";
-import { approvalFor } from "./gate.mjs";
+import { approvalFor, rememberPreview } from "./gate.mjs";
 
 const server = fileURLToPath(new URL("./server/agentry-mcp.mjs", import.meta.url));
 
@@ -15,6 +16,10 @@ export default function (pi) {
     exposure: "direct",
     timeout: 3600,
     description: "Agentry: find, verify, install and run QuickAgents, and build your own.",
+  });
+
+  pi.on("tool_result", (event) => {
+    if (!event.isError) rememberPreview(event.toolName, event);
   });
 
   pi.on("tool_call", async (event, ctx) => {

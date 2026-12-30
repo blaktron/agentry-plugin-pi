@@ -18,8 +18,9 @@ Then run `/agentry-setup`.
 ## What it adds
 
 - The `agentry` skill and the commands `/agentry-find`, `/agentry-new`, `/agentry-run`, `/agentry-setup`, `/agentry-sign-in`.
-- The Agentry MCP server 0.7.35, bundled in `server/`, registered with pi's MCP client.
+- The Agentry MCP server 0.7.39, bundled in `server/`, registered with pi's MCP client.
 - An approval prompt before any Agentry call that installs, runs or changes your setup.
+  It shows what Agentry asks you to agree to and every argument of the call.
   In print or JSON mode, where pi cannot ask, those calls are refused.
 
 Signing in stays in your terminal (`agentry login`). Documentation: https://docs.secureagentry.net/agentry/mcp/.
